@@ -1,14 +1,89 @@
-# Broadcast
-
 ## Introduction
 
-## Configuration
+## Installation
 
 ```bash
 php ignite install:cast
 ```
+## Configuration
 
+```php
+<?php
+// application/config/broadcast.php
+defined('BASEPATH') or exit('No direct script access allowed');
 
+$config = array(
+  'default_broadcast_driver' => 'pusher',
+  'broadcast_drivers' => [
+    'pusher' => array(
+      'driver' => 'pusher',
+      'key' => 'your_app_key',
+      'secret' => 'your_app_secret',
+      'app_id' => 'your_app_id',
+      'options' => [
+        'cluster' => 'your_app_cluster',
+        'useTLS' => true,
+      ],
+    )
+  ]
+);
+```
+
+## Event
+
+```bash
+php ignite make:event ChatMessage
+```
+
+```php
+<?php
+// application/events/ChatMessage.php
+class ChatMessage implements IBroadcast
+{
+  var $user;
+  var $message;
+
+  function __construct($user, $message)
+  {
+    $this->user = $user;
+    $this->message = $message;
+  }
+
+  function on()
+  {
+    return 'chat';
+  }
+}
+```
+
+## API
+
+```php
+<?php
+// application/controllers/api/Chat.php
+class Chat extends CI_Controller
+{
+  function __construct()
+  {
+    parent::__construct();
+    $this->load->library('broadcast');
+    $this->load->events();
+  }
+
+  function index()
+  {
+
+    $user = $_POST['user'] ?? 'Anonymous';
+    $message = $_POST['message'] ?? '';
+
+    broadcast(new ChatMessage($user, $message))->go();
+
+    echo json_encode(['status' => 'Message sent']);
+  }
+}
+```
+
+## Test Controller
 
 ```php
 <?php
@@ -25,12 +100,12 @@ class Test extends CI_Controller
     $this->load->view('test/chat');
   }
 }
-
 ```
 
 ## Client Side
 
 ```php
+<!-- application/views/test/chat.php -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -52,7 +127,6 @@ class Test extends CI_Controller
   <button onclick="sendMessage()">Send</button>
 
   <script>
-
     Cast.pusher('your_app_key', 'your_app_cluster')
       .channel('chat')
       .listen('message', function(data) {
@@ -61,13 +135,13 @@ class Test extends CI_Controller
         messageElement.innerText = `${data.user}: ${data.message}`;
         messageContainer.appendChild(messageElement);
       });
-      
+
     // Send a message to the server
     function sendMessage() {
       const user = document.getElementById('user').value;
       const message = document.getElementById('message').value;
 
-      fetch('/api/broadcast', {
+      fetch('/api/chat', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'
@@ -88,3 +162,7 @@ class Test extends CI_Controller
 
 </html>
 ```
+
+## Run
+
+http://localhost:9000/test/chat
