@@ -20,7 +20,7 @@ class Test extends CI_Controller
     parent::__construct();
   }
 
-  function pusher()
+  function chat()
   {
     $this->load->view('test/chat');
   }
