@@ -166,3 +166,9 @@ class Test extends CI_Controller
 ## Run
 
 http://localhost:9000/test/chat
+
+## CURL
+
+```bash
+curl -X POST -d "user=John&message=Hello friend!" http://localhost:9000/api/chat
+```
