@@ -1,22 +1,22 @@
-# Creating an Application
+## Creating an Application
 
-## Installing PHP
+### Installing PHP
 
 ```
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows'))
 ```
 
-## Creating an Application
+### Creating an Application
 
 ```
 composer create-project iescarro/codeigniter3 example-app
 ```
 
-# Configuration
+## Configuration
 
-## Environment Based Configuration
+### Environment Based Configuration
 
-## Database
+### Database
 
 ```
 DB_CONNECTION=sqlite3
