@@ -1,1 +1,4 @@
-Welcome to the codeigniter3 wiki!
+CodeIgniter3 is a web application framework.
+
+## Why CodeIgniter3?
+
