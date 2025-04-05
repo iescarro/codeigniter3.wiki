@@ -1,3 +1,5 @@
+## Configuration
+
 ```
 MAIL_MAILER=smtp
 MAIL_HOST=smtp.example.com
