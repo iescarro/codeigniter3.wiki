@@ -1,6 +1,6 @@
 ## Introduction
 
-## Creating JObs
+## Creating Jobs
 
 ```sh
 php ignite make:job TestJob
