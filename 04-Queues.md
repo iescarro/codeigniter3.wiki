@@ -18,6 +18,7 @@ class HelloJob extends CI_Job
     log_message('debug', 'HelloJob:handle() called!');
   }
 }
+```
 
 
 ```php
